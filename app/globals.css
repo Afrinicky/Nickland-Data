@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  /* Light theme overrides (toggled by .light on <html>) */
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-base text-slate-100 font-sans antialiased;
+  }
+
+  html.light body {
+    @apply bg-slate-100 text-slate-900;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-base;
+  }
+  html.light :focus-visible {
+    @apply ring-offset-slate-100;
+  }
+
+  /* Respect reduced-motion preferences. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Card surface that adapts to theme. */
+  .surface {
+    @apply bg-card border border-white/5;
+  }
+  html.light .surface {
+    @apply bg-white border-slate-200;
+  }
+
+  /* Muted text that adapts to theme. */
+  .text-muted {
+    @apply text-slate-400;
+  }
+  html.light .text-muted {
+    @apply text-slate-500;
+  }
+
+  /* Skeleton shimmer block. */
+  .skeleton {
+    @apply relative overflow-hidden bg-white/5 rounded-lg;
+  }
+  html.light .skeleton {
+    @apply bg-slate-200;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.08),
+      transparent
+    );
+  }
+  html.light .skeleton::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 0, 0, 0.05),
+      transparent
+    );
+  }
+}
